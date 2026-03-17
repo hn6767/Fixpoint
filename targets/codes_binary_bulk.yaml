@@ -1,0 +1,44 @@
+problem:
+  id: "CODES-GF2-BULK"
+  name: "Bulk binary linear code improvements across codetables.de"
+  source: "codetables.de"
+  url: "https://www.codetables.de/BKLC/index.html"
+
+  current_bounds:
+    lower: "varies"
+    upper: "varies"
+    gap: "1-5 across ~15,000-25,000 open entries"
+
+  verifier:
+    description: "Compute minimum weight of linear code from generator matrix"
+    complexity: "O(2^k) worst case, O(n^2 * k) probabilistic"
+    estimated_time: "< 1 sec per candidate for n < 256"
+    implementation: "Magma MinimumWeight() or Python Brouwer-Zimmermann"
+
+  generator_strategy:
+    description: "LLM generates parameterized code construction programs — quasi-cyclic, quasi-twisted, algebraic geometry codes, extension/puncturing/shortening of known codes"
+    candidate_space: "Generator matrices over GF(2), construction parameters for algebraic families"
+    evaluation_signal: "Minimum distance of constructed code vs. current best known lower bound"
+
+  prior_ai_work: "None — community uses SAT solvers, exhaustive search, and hand-designed algebraic constructions"
+  publication_venue: "IEEE Trans. Information Theory, Designs Codes & Cryptography"
+  estimated_difficulty: "LOW — routine table improvement papers published regularly"
+  estimated_time_to_result: "1-4 weeks for batch of 10+ improvements"
+
+  notes: |
+    This is the #1 priority target. Key advantages:
+    - ~15,000-25,000 open gaps across GF(2), GF(3), GF(4), GF(5), GF(7), GF(8), GF(9)
+    - Tables cover n up to 256 (binary), 243 (ternary), 256 (quaternary)
+    - Gap of 1 is most common — only need to improve lower bound by 1
+    - Quasi-cyclic code search is GPU-amenable (matrix operations over finite fields)
+    - 2024 paper improved 17 entries over GF(4)/GF(5) using subfield subcodes
+    - Verification is deterministic and fast
+    - A paper reporting 10-50 improvements across a table is standard practice
+
+  score:
+    verifier_quality: 5
+    gap_size: 4
+    num_targets: 5
+    novelty: 5
+    publication_ease: 5
+    total: 24

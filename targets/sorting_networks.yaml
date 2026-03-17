@@ -1,0 +1,41 @@
+problem:
+  id: "SORTING-NETWORKS"
+  name: "Optimal sorting network sizes for n=13 through n=20"
+  source: "Bert Dobbelaere's SorterHunter"
+  url: "https://bertdobbelaere.github.io/sorting_networks.html"
+
+  current_bounds:
+    lower: "varies by n — proven optimal through n=12"
+    upper: "n=13: 45, n=14: 51, n=15: 56, n=16: 60"
+    gap: "unknown — lower bounds not tight for n >= 13"
+
+  verifier:
+    description: "Test sorting network on all 2^n binary input sequences (0-1 principle)"
+    complexity: "O(2^n * comparators) — exponential but feasible for n <= 20"
+    estimated_time: "n=13: ~0.5s, n=16: ~30s, n=20: ~hours (may need GPU)"
+    implementation: "Python/C bitwise parallel testing of all 2^n inputs"
+
+  generator_strategy:
+    description: "LLM generates comparator sequences or network construction rules"
+    candidate_space: "Sequences of (i,j) comparator pairs"
+    evaluation_signal: "Number of unsorted inputs (0 = valid), number of comparators (fewer = better)"
+
+  specific_targets:
+    - "n=13: best known 45, optimal unknown"
+    - "n=14: best known 51, optimal unknown"
+    - "n=15: best known 56, optimal unknown"
+    - "n=16: best known 60, optimal unknown"
+    - "n=17-20: best known from SorterHunter, not proven optimal"
+
+  prior_ai_work: "Genetic algorithms (Juillé END method), SAT solvers. No LLM attack."
+  publication_venue: "Journal of Computer and System Sciences, ICALP"
+  estimated_difficulty: "MEDIUM — finding even 1 fewer comparator for n=13 would be significant"
+  estimated_time_to_result: "2-8 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 4
+    publication_ease: 4
+    total: 19

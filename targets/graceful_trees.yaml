@@ -1,0 +1,39 @@
+problem:
+  id: "GRACEFUL-TREES"
+  name: "Extend graceful labeling verification to trees with 36+ vertices"
+  source: "Graceful Tree Verification Project"
+  url: "https://en.wikipedia.org/wiki/Graceful_labeling"
+
+  current_bounds:
+    lower: "verified for all trees up to 35 vertices"
+    upper: "conjectured for all trees"
+    gap: "unknown for n ≥ 36"
+
+  verifier:
+    description: "Check graceful labeling: vertices labeled 0..n, all edge differences |f(u)-f(v)| are distinct and equal {1,...,n}"
+    complexity: "O(n) per labeling check"
+    estimated_time: "< 0.001 sec"
+    implementation: "Python: check labeling validity"
+
+  generator_strategy:
+    description: "LLM generates graceful labelings for specific trees with 36+ vertices"
+    candidate_space: "Bijections from vertices to {0,...,n} for each tree"
+    evaluation_signal: "Number of missing or duplicate edge differences (0 = valid graceful labeling)"
+
+  prior_ai_work: "Computer verification projects. No LLM attack."
+  publication_venue: "Discrete Mathematics, Graphs and Combinatorics"
+  estimated_difficulty: "MEDIUM — many trees to check at each size, but each is independent"
+  estimated_time_to_result: "2-4 weeks"
+
+  notes: |
+    Extending from 35 to 36 vertices means verifying all trees on 36 vertices have graceful labelings.
+    Number of non-isomorphic trees on 36 vertices is very large (~30 billion).
+    May need to focus on specific difficult tree families rather than exhaustive verification.
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 4
+    publication_ease: 3
+    total: 18

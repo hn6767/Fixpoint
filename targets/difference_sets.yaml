@@ -1,0 +1,34 @@
+problem:
+  id: "DIFFERENCE-SETS"
+  name: "Existence of difference sets for open parameter sets"
+  source: "Handbook of Combinatorial Designs, La Jolla Difference Set Repository"
+  url: "https://www.maths.gla.ac.uk/~es/ds/"
+
+  current_bounds:
+    lower: "existence known for many parameter sets"
+    upper: "nonexistence proved for some"
+    gap: "existence unknown for specific (v,k,λ) triples"
+
+  verifier:
+    description: "Check that subset D of Z_v has every nonzero element appearing exactly λ times as a difference d_i - d_j"
+    complexity: "O(k^2) — compute all pairwise differences mod v"
+    estimated_time: "< 0.01 sec"
+    implementation: "Python: compute difference multiset, verify each nonzero element appears λ times"
+
+  generator_strategy:
+    description: "LLM generates subsets of Z_v or other groups and checks difference set property"
+    candidate_space: "k-element subsets of Z_v (or other groups of order v)"
+    evaluation_signal: "Deviation from uniform difference distribution"
+
+  prior_ai_work: "Exhaustive computer search for small cases. No LLM attack."
+  publication_venue: "Journal of Combinatorial Designs, Designs Codes & Cryptography"
+  estimated_difficulty: "MEDIUM — many open parameter sets"
+  estimated_time_to_result: "2-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 5
+    publication_ease: 4
+    total: 20

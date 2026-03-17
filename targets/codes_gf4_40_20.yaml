@@ -1,0 +1,34 @@
+problem:
+  id: "CODES-GF4-[40,20]"
+  name: "Best minimum distance for [40,20] code over GF(4)"
+  source: "codetables.de"
+  url: "https://www.codetables.de/BKLC/BKLC.php?q=4&n=40&k=20"
+
+  current_bounds:
+    lower: 12
+    upper: 16
+    gap: 4
+
+  verifier:
+    description: "Compute minimum weight of linear code from generator matrix over GF(4)"
+    complexity: "O(4^k) worst case, probabilistic methods faster"
+    estimated_time: "< 1 sec for these parameters"
+    implementation: "Magma MinimumWeight() or custom Python with galois library"
+
+  generator_strategy:
+    description: "LLM generates generator matrices or construction parameters over GF(4)"
+    candidate_space: "Generator matrices over GF(4), quasi-cyclic constructions, algebraic geometry codes"
+    evaluation_signal: "Minimum distance of constructed code vs. current best"
+
+  prior_ai_work: "None on classical code tables"
+  publication_venue: "IEEE Trans. Information Theory, Designs Codes & Cryptography"
+  estimated_difficulty: "LOW — 2024 paper improved 17 entries over GF(4) and GF(5)"
+  estimated_time_to_result: "1-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 5
+    novelty: 5
+    publication_ease: 5
+    total: 23

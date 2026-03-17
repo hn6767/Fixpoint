@@ -1,0 +1,48 @@
+problem:
+  id: "OEIS-HARD-SEQUENCES"
+  name: "Extend OEIS sequences tagged 'more' and 'hard'"
+  source: "OEIS"
+  url: "https://oeis.org/search?q=keyword%3Amore+keyword%3Ahard"
+
+  current_bounds:
+    lower: "varies per sequence"
+    upper: "varies per sequence"
+    gap: "next unknown term for each"
+
+  verifier:
+    description: "Varies by sequence — most are counting sequences verifiable by exhaustive enumeration"
+    complexity: "Varies — some polynomial, some exponential in the parameter"
+    estimated_time: "Varies"
+    implementation: "Custom per sequence"
+
+  specific_targets:
+    - "A006126: Antichain covers (10 terms known, a(10) depends on Dedekind numbers)"
+    - "A001220: Wieferich primes (only 2 known: 1093, 3511)"
+    - "A004023: Prime repunit indices"
+    - "A002981: k such that k!+1 is prime"
+    - "A000798: Number of quasi-orders on n elements (hard counting problem)"
+
+  generator_strategy:
+    description: "LLM generates computation programs or constructions per sequence"
+    candidate_space: "Depends on sequence — integers, structures, etc."
+    evaluation_signal: "Verification against sequence definition"
+
+  prior_ai_work: "Some automated approaches exist. No systematic LLM attack on OEIS."
+  publication_venue: "OEIS contributions, Journal of Integer Sequences"
+  estimated_difficulty: "VARIES — some are number-theoretic (hard), some are combinatorial (tractable)"
+  estimated_time_to_result: "1-8 weeks depending on sequence"
+
+  notes: |
+    Filter strategy: focus on combinatorial counting sequences where:
+    - The unknown term is for a small enough parameter
+    - Verification is finite computation (not analytic proof)
+    - The computation is parallelizable
+    Avoid: prime-finding sequences (A001220, A004023, A002981) — these are essentially random search
+
+  score:
+    verifier_quality: 3
+    gap_size: 3
+    num_targets: 4
+    novelty: 4
+    publication_ease: 3
+    total: 17

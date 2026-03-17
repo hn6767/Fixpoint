@@ -1,0 +1,34 @@
+problem:
+  id: "CROSSING-Kn"
+  name: "Crossing number of complete graph K_n for n ≥ 13"
+  source: "OEIS A000241"
+  url: "https://oeis.org/A000241"
+
+  current_bounds:
+    lower: "Hill's conjecture lower bound"
+    upper: "best known drawings"
+    gap: "cr(K_13) conjectured 229 (Hill), exact value unknown"
+
+  verifier:
+    description: "Given vertex positions in R^2, count edge crossings"
+    complexity: "O(n^4) — check all pairs of edges"
+    estimated_time: "< 1 sec for n ≤ 20"
+    implementation: "Python: line segment intersection for all edge pairs"
+
+  generator_strategy:
+    description: "LLM generates vertex positions optimizing crossing count"
+    candidate_space: "n points in R^2"
+    evaluation_signal: "Number of edge crossings (fewer = better)"
+
+  prior_ai_work: "ILP methods, heuristic search. No LLM attack."
+  publication_venue: "Discrete & Computational Geometry, Journal of Graph Theory"
+  estimated_difficulty: "MEDIUM — geometric optimization, structured search"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 4
+    publication_ease: 3
+    total: 18

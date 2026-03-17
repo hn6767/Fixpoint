@@ -1,0 +1,34 @@
+problem:
+  id: "COSTAS-ARRAYS"
+  name: "Find Costas arrays for orders where existence is unknown"
+  source: "Wikipedia, IEEE DataPort enumeration"
+  url: "https://en.wikipedia.org/wiki/Costas_array"
+
+  current_bounds:
+    lower: "existence known through order 29 by exhaustive enumeration"
+    upper: "conjectured to exist for all orders"
+    gap: "existence unknown for order 32 and others > 29"
+
+  verifier:
+    description: "Check Costas property: all displacement vectors between pairs of points are distinct"
+    complexity: "O(n^2) — compute and check all pairwise differences"
+    estimated_time: "< 0.01 sec for n ≤ 50"
+    implementation: "Python: compute difference vectors, check uniqueness"
+
+  generator_strategy:
+    description: "LLM generates permutations of {1,...,n} and checks Costas property"
+    candidate_space: "Permutations of n elements"
+    evaluation_signal: "Number of repeated displacement vectors (0 = valid Costas array)"
+
+  prior_ai_work: "Exhaustive enumeration through order 29. Welch/Golomb constructions for prime/prime-power orders."
+  publication_venue: "IEEE Trans. Information Theory"
+  estimated_difficulty: "MEDIUM — structured algebraic constructions exist for many orders"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 2
+    num_targets: 3
+    novelty: 4
+    publication_ease: 4
+    total: 18

@@ -1,0 +1,34 @@
+problem:
+  id: "CODES-GF3-BULK"
+  name: "Bulk ternary code improvements across codetables.de"
+  source: "codetables.de"
+  url: "https://www.codetables.de/BKLC/index.html"
+
+  current_bounds:
+    lower: "varies"
+    upper: "varies"
+    gap: "1-5 across thousands of open entries for n ≤ 243"
+
+  verifier:
+    description: "Compute minimum weight of linear code over GF(3) from generator matrix"
+    complexity: "O(3^k) worst case, probabilistic methods faster"
+    estimated_time: "< 1 sec for moderate parameters"
+    implementation: "Magma MinimumWeight() or Python with galois library"
+
+  generator_strategy:
+    description: "LLM generates quasi-cyclic/quasi-twisted generator matrices over GF(3)"
+    candidate_space: "Generator matrices over GF(3)"
+    evaluation_signal: "Minimum distance vs. current best known lower bound"
+
+  prior_ai_work: "None on ternary code tables"
+  publication_venue: "IEEE Trans. Information Theory, Designs Codes & Cryptography"
+  estimated_difficulty: "LOW"
+  estimated_time_to_result: "1-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 4
+    num_targets: 5
+    novelty: 5
+    publication_ease: 5
+    total: 24

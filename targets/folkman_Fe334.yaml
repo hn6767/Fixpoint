@@ -1,0 +1,34 @@
+problem:
+  id: "FOLKMAN-Fe(3,3;4)"
+  name: "Improve bounds on edge Folkman number Fe(3,3;4)"
+  source: "Radziszowski, Electronic Journal of Combinatorics"
+  url: "https://www.cs.rit.edu/~spr/PUBL/paper53.pdf"
+
+  current_bounds:
+    lower: 20
+    upper: 786
+    gap: 766
+
+  verifier:
+    description: "Check that graph G is K_4-free and for every 2-coloring of edges, there exists a monochromatic triangle"
+    complexity: "O(n^4) for K_4-free check, 2^E(G) colorings to verify Ramsey property"
+    estimated_time: "K_4-free check: < 0.1s. Full Ramsey check: exponential in edges — may need SAT"
+    implementation: "Python/C: K_4-free check easy, Ramsey property requires SAT solver or exhaustive"
+
+  generator_strategy:
+    description: "LLM generates K_4-free graphs and checks edge-Ramsey property via SAT"
+    candidate_space: "K_4-free graphs on n vertices"
+    evaluation_signal: "Whether graph has edge-Ramsey property (binary)"
+
+  prior_ai_work: "Dudek-Rödl proved upper bound. Bikov proved Fe(3,3;4) ≥ 20. No LLM attack."
+  publication_venue: "Electronic Journal of Combinatorics, JCTA"
+  estimated_difficulty: "HIGH — verification itself is expensive (exponential in edges)"
+  estimated_time_to_result: "Months"
+
+  score:
+    verifier_quality: 2
+    gap_size: 1
+    num_targets: 1
+    novelty: 4
+    publication_ease: 4
+    total: 12

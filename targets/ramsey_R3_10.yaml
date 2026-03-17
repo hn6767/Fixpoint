@@ -1,0 +1,34 @@
+problem:
+  id: "RAMSEY-R(3,10)"
+  name: "Determine R(3,10) — either 40 or 41"
+  source: "Radziszowski Dynamic Survey DS1"
+  url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1"
+
+  current_bounds:
+    lower: 40
+    upper: 41
+    gap: 1
+
+  verifier:
+    description: "Check graph coloring: verify no monochromatic K_3 in red and no monochromatic K_10 in blue"
+    complexity: "O(n^3) for triangle check, O(n^10) for K_10 check — feasible for n~40"
+    estimated_time: "< 1 sec"
+    implementation: "Python/C graph coloring validator"
+
+  generator_strategy:
+    description: "LLM generates adjacency matrices for 2-colorings of K_40 avoiding red K_3 and blue K_10"
+    candidate_space: "2-colorings of complete graph on 40 vertices"
+    evaluation_signal: "Number of monochromatic forbidden subgraphs found"
+
+  prior_ai_work: "Extensive SAT/computer search. R(3,10) ≥ 40 proved by Exoo via construction. Upper bound R(3,10) ≤ 41 proved by Angeltveit (2024)."
+  publication_venue: "Journal of Combinatorial Theory, Electronic Journal of Combinatorics"
+  estimated_difficulty: "HIGH — gap is 1 but search space is enormous (2^780 colorings)"
+  estimated_time_to_result: "Months if at all — single target, huge search space"
+
+  score:
+    verifier_quality: 5
+    gap_size: 5
+    num_targets: 1
+    novelty: 2
+    publication_ease: 5
+    total: 18

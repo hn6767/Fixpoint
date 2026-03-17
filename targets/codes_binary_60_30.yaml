@@ -1,0 +1,34 @@
+problem:
+  id: "CODES-GF2-[60,30]"
+  name: "Best minimum distance for [60,30] binary linear code"
+  source: "codetables.de"
+  url: "https://www.codetables.de/BKLC/BKLC.php?q=2&n=60&k=30"
+
+  current_bounds:
+    lower: 12
+    upper: 14
+    gap: 2
+
+  verifier:
+    description: "Compute minimum weight of linear code from generator matrix"
+    complexity: "O(2^k) worst case, O(n^2 * k) probabilistic"
+    estimated_time: "< 1 sec for these parameters"
+    implementation: "Magma MinimumWeight() or custom Python with Brouwer-Zimmermann"
+
+  generator_strategy:
+    description: "LLM generates quasi-cyclic or quasi-twisted generator matrices over GF(2)"
+    candidate_space: "Generator matrices over GF(2), algebraic geometry codes, or construction by extension/puncturing"
+    evaluation_signal: "Minimum distance of constructed code vs. current best"
+
+  prior_ai_work: "None on classical code tables"
+  publication_venue: "IEEE Trans. Information Theory, Designs Codes & Cryptography"
+  estimated_difficulty: "LOW — routine improvements published regularly"
+  estimated_time_to_result: "1-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 4
+    num_targets: 5
+    novelty: 5
+    publication_ease: 5
+    total: 24

@@ -1,0 +1,34 @@
+problem:
+  id: "GOLOMB-RULERS"
+  name: "Find shorter Golomb rulers for marks 29+"
+  source: "distributed.net, OEIS A003022"
+  url: "https://en.wikipedia.org/wiki/Golomb_ruler"
+
+  current_bounds:
+    lower: "optimal known through 28 marks (length 585)"
+    upper: "best known constructions exist for 29+ marks"
+    gap: "optimality unproven for 29+ marks"
+
+  verifier:
+    description: "Check all pairwise differences are distinct"
+    complexity: "O(m^2) where m is number of marks"
+    estimated_time: "< 0.001 sec"
+    implementation: "Python: compute all pairwise differences, check uniqueness"
+
+  generator_strategy:
+    description: "LLM generates mark placements trying to minimize total length"
+    candidate_space: "Sets of m distinct non-negative integers"
+    evaluation_signal: "Whether all differences are unique (valid), total length (shorter = better)"
+
+  prior_ai_work: "Massive distributed computing projects (distributed.net). No LLM attack."
+  publication_venue: "IEEE Trans. Information Theory, Discrete Mathematics"
+  estimated_difficulty: "MEDIUM — proving optimality requires exhaustive search, but finding shorter rulers is tractable"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 4
+    publication_ease: 3
+    total: 18

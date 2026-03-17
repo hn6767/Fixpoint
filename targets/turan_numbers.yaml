@@ -1,0 +1,34 @@
+problem:
+  id: "TURAN-HYPERGRAPH"
+  name: "Turán numbers for specific small hypergraphs"
+  source: "Turán problem surveys"
+  url: "https://en.wikipedia.org/wiki/Tur%C3%A1n_number"
+
+  current_bounds:
+    lower: "varies — constructive lower bounds"
+    upper: "varies — flag algebra or other methods"
+    gap: "varies, often significant"
+
+  verifier:
+    description: "Check that hypergraph on n vertices has no copy of forbidden subhypergraph and count edges"
+    complexity: "O(n^k) where k is size of forbidden hypergraph"
+    estimated_time: "< 1 sec for small n"
+    implementation: "Python: enumerate all k-subsets, check for forbidden pattern"
+
+  generator_strategy:
+    description: "LLM generates hypergraphs avoiding specific forbidden configurations"
+    candidate_space: "k-uniform hypergraphs on n vertices"
+    evaluation_signal: "Number of edges (more = better) while being forbidden-subgraph-free"
+
+  prior_ai_work: "Flag algebras (computer-assisted). No LLM attack."
+  publication_venue: "Combinatorica, JCTA"
+  estimated_difficulty: "MEDIUM — many open instances"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 2
+    num_targets: 4
+    novelty: 4
+    publication_ease: 3
+    total: 18

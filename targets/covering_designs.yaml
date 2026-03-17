@@ -1,0 +1,49 @@
+problem:
+  id: "COVERING-DESIGNS"
+  name: "Improved upper bounds for covering designs C(v,k,t)"
+  source: "La Jolla Covering Repository"
+  url: "https://ljcr.dmgordon.org/cover/table.html"
+
+  current_bounds:
+    lower: "varies by parameter set"
+    upper: "varies — many non-optimal entries"
+    gap: "varies, often 1-5 blocks"
+
+  verifier:
+    description: "Check that every t-subset of {1,...,v} is covered by at least one k-block"
+    complexity: "O(C(v,t) * number_of_blocks) — polynomial for small v,k,t"
+    estimated_time: "< 0.1 sec for v < 50, t=2"
+    implementation: "Python itertools.combinations + set membership check"
+
+  generator_strategy:
+    description: "LLM generates block collections or parameters for greedy/algebraic constructions"
+    candidate_space: "Collections of k-subsets of {1,...,v}"
+    evaluation_signal: "Number of uncovered t-subsets (0 = valid covering), number of blocks (fewer = better)"
+
+  specific_targets:
+    - "C(23,6,2) current=21"
+    - "C(23,7,2) current=16"
+    - "C(24,6,2) current=22"
+    - "C(27,8,2) current=17"
+    - "C(28,7,2) current=22"
+    - "C(29,5,2) current=43"
+    - "C(29,6,2) current=30"
+    - "C(29,7,2) current=23"
+    - "C(30,7,2) current=25"
+    - "C(31,9,2) current=17"
+    - "C(33,7,2) current=30"
+    - "C(33,8,2) current=24"
+    - "C(33,10,2) current=15"
+
+  prior_ai_work: "None — community uses greedy algorithms, simulated annealing, algebraic methods"
+  publication_venue: "Journal of Combinatorial Designs, Discrete Mathematics"
+  estimated_difficulty: "LOW — improvements contributed by many researchers over 28 years"
+  estimated_time_to_result: "1-2 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 4
+    num_targets: 4
+    novelty: 5
+    publication_ease: 4
+    total: 22

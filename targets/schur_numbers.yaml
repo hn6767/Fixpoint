@@ -1,0 +1,34 @@
+problem:
+  id: "SCHUR-S6"
+  name: "Improve lower bound on Schur number S(6)"
+  source: "Wolfram MathWorld, OEIS A045652"
+  url: "https://mathworld.wolfram.com/SchurNumber.html"
+
+  current_bounds:
+    lower: 536
+    upper: 1836
+    gap: 1300
+
+  verifier:
+    description: "Check that coloring of {1,...,n} into 6 color classes has no monochromatic x+y=z"
+    complexity: "O(n^2) — check all pairs within each color class"
+    estimated_time: "< 0.01 sec for n < 2000"
+    implementation: "Python: for each color class, check no a+b=c"
+
+  generator_strategy:
+    description: "LLM generates 6-colorings of {1,...,n} avoiding monochromatic Schur triples"
+    candidate_space: "Functions f: {1,...,n} -> {1,...,6}"
+    evaluation_signal: "Number of monochromatic Schur triples (0 = valid), largest n with valid coloring"
+
+  prior_ai_work: "Template-based constructions (Ageron 2021). No LLM attack."
+  publication_venue: "Electronic Journal of Combinatorics, Integers"
+  estimated_difficulty: "MEDIUM — large gap means any improvement is publishable"
+  estimated_time_to_result: "2-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 1
+    num_targets: 2
+    novelty: 5
+    publication_ease: 4
+    total: 17

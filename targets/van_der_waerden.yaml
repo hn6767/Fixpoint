@@ -1,0 +1,34 @@
+problem:
+  id: "VDW-W(2,7)"
+  name: "Improve bounds on Van der Waerden number W(2,7)"
+  source: "Wikipedia Van der Waerden numbers"
+  url: "https://en.wikipedia.org/wiki/Van_der_Waerden_number"
+
+  current_bounds:
+    lower: 3703
+    upper: "unknown exact, very large"
+    gap: "large"
+
+  verifier:
+    description: "Check that 2-coloring of {1,...,n} has no monochromatic 7-term arithmetic progression"
+    complexity: "O(n^2) — check all arithmetic progressions of length 7"
+    estimated_time: "< 0.1 sec for n < 10000"
+    implementation: "Python: for each color class, check no 7-AP"
+
+  generator_strategy:
+    description: "LLM generates 2-colorings of {1,...,n} avoiding monochromatic 7-APs"
+    candidate_space: "Binary strings of length n"
+    evaluation_signal: "Number of monochromatic 7-APs (0 = valid), largest valid n"
+
+  prior_ai_work: "SAT solvers (Heule). No LLM attack."
+  publication_venue: "Electronic Journal of Combinatorics"
+  estimated_difficulty: "MEDIUM — any improvement to lower bound is publishable"
+  estimated_time_to_result: "2-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 1
+    num_targets: 3
+    novelty: 5
+    publication_ease: 3
+    total: 17

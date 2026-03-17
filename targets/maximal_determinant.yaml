@@ -1,0 +1,34 @@
+problem:
+  id: "MAXDET-01"
+  name: "Hadamard maximal determinant problem for {0,1}-matrices"
+  source: "OEIS A003432"
+  url: "https://oeis.org/A003432"
+
+  current_bounds:
+    lower: "exact values known through ~n=21"
+    upper: "Hadamard bound"
+    gap: "exact values unknown for n ≥ 22"
+
+  verifier:
+    description: "Compute determinant of n×n {0,1}-matrix"
+    complexity: "O(n^3) via LU decomposition"
+    estimated_time: "< 0.001 sec for n ≤ 30"
+    implementation: "numpy.linalg.det()"
+
+  generator_strategy:
+    description: "LLM generates {0,1}-matrices maximizing determinant"
+    candidate_space: "n×n binary matrices"
+    evaluation_signal: "Absolute value of determinant (larger = better)"
+
+  prior_ai_work: "None known"
+  publication_venue: "Linear Algebra and its Applications, Discrete Mathematics"
+  estimated_difficulty: "MEDIUM — constructive search with instant verification"
+  estimated_time_to_result: "2-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 5
+    publication_ease: 3
+    total: 19

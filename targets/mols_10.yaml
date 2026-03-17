@@ -1,0 +1,39 @@
+problem:
+  id: "MOLS-10"
+  name: "Find 3 mutually orthogonal Latin squares of order 10"
+  source: "Wikipedia MOLS, Handbook of Combinatorial Designs"
+  url: "https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares"
+
+  current_bounds:
+    lower: 2
+    upper: 8
+    gap: 6
+
+  verifier:
+    description: "Check orthogonality of all pairs: superimposing any two squares gives all n^2 ordered pairs exactly once"
+    complexity: "O(k^2 * n^2) where k is number of squares and n is order"
+    estimated_time: "< 0.01 sec for n=10"
+    implementation: "Python: check each pair of squares has all 100 ordered pairs"
+
+  generator_strategy:
+    description: "LLM generates Latin squares of order 10 and checks mutual orthogonality"
+    candidate_space: "Sets of Latin squares of order 10 (permutation matrices)"
+    evaluation_signal: "Number of repeated ordered pairs across all square pairs (0 = valid MOLS)"
+
+  prior_ai_work: "Extensive classical computer search since 1960s. No LLM attack."
+  publication_venue: "Journal of Combinatorial Designs"
+  estimated_difficulty: "VERY HIGH — decades of search have failed to find 3-MOLS(10)"
+  estimated_time_to_result: "Unlikely on single GPU — longstanding open problem"
+
+  notes: |
+    N(10) is the smallest order where the exact number of MOLS is unknown.
+    Known: 2 ≤ N(10) ≤ 8 (upper bound from non-existence of projective plane of order 10).
+    Finding 3-MOLS(10) or proving they don't exist would be a major result.
+
+  score:
+    verifier_quality: 5
+    gap_size: 1
+    num_targets: 1
+    novelty: 3
+    publication_ease: 5
+    total: 15

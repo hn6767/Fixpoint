@@ -1,0 +1,34 @@
+problem:
+  id: "ANTI-RAMSEY"
+  name: "Anti-Ramsey numbers for specific small graphs"
+  source: "Surveys in Anti-Ramsey theory"
+  url: "https://en.wikipedia.org/wiki/Anti-Ramsey_number"
+
+  current_bounds:
+    lower: "known for some graph families"
+    upper: "known for some graph families"
+    gap: "varies, often 1-3 for specific cases"
+
+  verifier:
+    description: "Check edge coloring: verify rainbow copy of target graph exists/doesn't exist"
+    complexity: "O(n^k) where k is vertices in target graph"
+    estimated_time: "< 1 sec for small target graphs"
+    implementation: "Python: enumerate subgraphs, check rainbow property"
+
+  generator_strategy:
+    description: "LLM generates edge-colored complete graphs and checks for rainbow subgraphs"
+    candidate_space: "Edge colorings of K_n"
+    evaluation_signal: "Whether rainbow target subgraph exists"
+
+  prior_ai_work: "Classical combinatorial methods. No LLM attack."
+  publication_venue: "Discrete Mathematics, JCTA"
+  estimated_difficulty: "MEDIUM"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 4
+    gap_size: 3
+    num_targets: 3
+    novelty: 5
+    publication_ease: 3
+    total: 18

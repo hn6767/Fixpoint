@@ -1,0 +1,38 @@
+problem:
+  id: "HADAMARD-668"
+  name: "Construct Hadamard matrix of order 668"
+  source: "Wikipedia, Epoch AI FrontierMath"
+  url: "https://en.wikipedia.org/wiki/Hadamard_matrix"
+
+  current_bounds:
+    lower: "unknown — no construction known"
+    upper: "conjectured to exist (Hadamard conjecture)"
+    gap: "existence unknown"
+
+  verifier:
+    description: "Check H * H^T = 668 * I and all entries in {-1, +1}"
+    complexity: "O(n^2.37) matrix multiply — trivial for n=668"
+    estimated_time: "< 0.01 sec"
+    implementation: "numpy: check H @ H.T == 668 * np.eye(668) and all entries ±1"
+
+  generator_strategy:
+    description: "LLM generates construction methods — Paley, Williamson, tensor product, or direct search"
+    candidate_space: "668x668 matrices with entries in {-1, +1}"
+    evaluation_signal: "Frobenius norm of H @ H.T - 668*I (0 = valid Hadamard matrix)"
+
+  prior_ai_work: "None. Previous order 428 solved by Kharaghani/Tayfeh-Rezaie in 2005."
+  publication_venue: "Journal of Combinatorial Theory Series A, Linear Algebra and its Applications"
+  estimated_difficulty: "HIGH — single target, massive search space (2^(668^2)), but structured approaches exist"
+  estimated_time_to_result: "Months if at all"
+
+  notes: |
+    Smallest open order in the Hadamard conjecture. Other open orders < 2000:
+    668, 716, 892, 1132, 1244, 1388, 1436, 1676, 1772, 1916, 1948, 1964
+
+  score:
+    verifier_quality: 5
+    gap_size: 2
+    num_targets: 2
+    novelty: 5
+    publication_ease: 5
+    total: 19

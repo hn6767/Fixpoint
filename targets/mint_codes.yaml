@@ -1,0 +1,36 @@
+problem:
+  id: "MINT-CODES"
+  name: "Optimal linear codes and orthogonal arrays from MinT database"
+  source: "MinT (mint.sbg.ac.at)"
+  url: "https://mint.sbg.ac.at/"
+
+  current_bounds:
+    lower: "varies"
+    upper: "varies"
+    gap: "open entries marked explicitly"
+
+  verifier:
+    description: "Compute minimum weight of code / check orthogonal array properties"
+    complexity: "Same as codetables.de verification"
+    estimated_time: "< 1 sec"
+    implementation: "Same tools as codetables.de"
+
+  generator_strategy:
+    description: "Same as codetables.de — LLM generates code constructions"
+    candidate_space: "Generator matrices over GF(q), OA parameters"
+    evaluation_signal: "Minimum distance or OA strength"
+
+  prior_ai_work: "None"
+  publication_venue: "IEEE Trans. IT, Designs Codes & Cryptography"
+  estimated_difficulty: "LOW — sister database to codetables.de"
+  estimated_time_to_result: "1-4 weeks"
+
+  notes: "MinT has different parameter focus than codetables.de. Cross-reference to avoid duplicates."
+
+  score:
+    verifier_quality: 5
+    gap_size: 4
+    num_targets: 5
+    novelty: 5
+    publication_ease: 5
+    total: 24

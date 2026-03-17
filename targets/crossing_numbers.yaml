@@ -1,0 +1,34 @@
+problem:
+  id: "CROSSING-NUMBERS"
+  name: "Crossing numbers and rectilinear crossing numbers of specific graphs"
+  source: "House of Graphs, crossing number surveys"
+  url: "https://houseofgraphs.org/"
+
+  current_bounds:
+    lower: "varies per graph"
+    upper: "varies per graph"
+    gap: "often 1-10"
+
+  verifier:
+    description: "Given a drawing, count crossings. Lower bounds via algebraic methods."
+    complexity: "O(E^2) for crossing count in a given drawing"
+    estimated_time: "< 1 sec for moderate graphs"
+    implementation: "Python: line segment intersection counting"
+
+  generator_strategy:
+    description: "LLM generates graph embeddings/drawings minimizing crossings"
+    candidate_space: "Vertex positions in R^2 (or R^2 grid for rectilinear)"
+    evaluation_signal: "Number of edge crossings (fewer = better)"
+
+  prior_ai_work: "Heuristic search, ILP methods. No LLM attack."
+  publication_venue: "Journal of Graph Theory, Discrete & Computational Geometry"
+  estimated_difficulty: "MEDIUM"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 4
+    gap_size: 3
+    num_targets: 3
+    novelty: 4
+    publication_ease: 3
+    total: 17

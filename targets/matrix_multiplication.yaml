@@ -1,0 +1,40 @@
+problem:
+  id: "MATMUL-TENSOR"
+  name: "Tensor decompositions for matrix multiplication over finite fields"
+  source: "AlphaTensor (DeepMind), arxiv"
+  url: "https://www.nature.com/articles/s41586-022-05172-4"
+
+  current_bounds:
+    lower: "varies by matrix size and field"
+    upper: "Strassen-like upper bounds"
+    gap: "1-5 multiplications for small sizes"
+
+  verifier:
+    description: "Check tensor decomposition: verify that sum of rank-1 tensors equals the matrix multiplication tensor"
+    complexity: "O(r * n^3) where r is rank — trivial for small sizes"
+    estimated_time: "< 0.001 sec for 3x3, 4x4"
+    implementation: "Python/numpy: check tensor equality"
+
+  generator_strategy:
+    description: "LLM generates factor matrices for tensor decompositions over GF(2) or GF(3)"
+    candidate_space: "Triples of matrices defining rank-1 tensor terms"
+    evaluation_signal: "Frobenius norm of difference between decomposition and target tensor (0 = valid)"
+
+  prior_ai_work: "AlphaTensor (DeepMind 2022) — improved 4x4 over GF(2). OpenTensor reproduced results."
+  publication_venue: "Nature, FOCS/STOC"
+  estimated_difficulty: "MEDIUM-HIGH — AlphaTensor already attacked aggressively"
+  estimated_time_to_result: "4-8 weeks"
+
+  notes: |
+    3x3 tensor rank still unknown.
+    AlphaTensor found 47-multiplication 4x4 complex algorithm (vs 49 for Strassen^2).
+    Many sizes over specific finite fields remain open.
+    Competitive with DeepMind but they used massive compute.
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 2
+    publication_ease: 4
+    total: 17

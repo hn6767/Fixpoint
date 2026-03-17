@@ -1,0 +1,34 @@
+problem:
+  id: "ZARANKIEWICZ"
+  name: "Zarankiewicz problem z(n;s,t) for small parameters"
+  source: "OEIS A001197, extremal graph theory"
+  url: "https://en.wikipedia.org/wiki/Zarankiewicz_problem"
+
+  current_bounds:
+    lower: "constructive lower bounds from algebraic geometry"
+    upper: "Kővári–Sós–Turán upper bound"
+    gap: "varies — gap grows with n"
+
+  verifier:
+    description: "Check bipartite graph has no K_{s,t} subgraph and count edges"
+    complexity: "O(n^s * n^t) for K_{s,t} check — feasible for small s,t"
+    estimated_time: "< 1 sec for n ≤ 30, s,t ≤ 4"
+    implementation: "Python: enumerate all s-subsets of one part, check common neighborhoods"
+
+  generator_strategy:
+    description: "LLM generates bipartite adjacency matrices maximizing edges while avoiding K_{s,t}"
+    candidate_space: "Bipartite graphs on (n,n) vertices"
+    evaluation_signal: "Number of edges (more = better), subject to K_{s,t}-free constraint"
+
+  prior_ai_work: "FunSearch attacked related extremal combinatorics. Not directly Zarankiewicz."
+  publication_venue: "Combinatorica, JCTA"
+  estimated_difficulty: "MEDIUM — many open parameter sets"
+  estimated_time_to_result: "2-4 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 4
+    novelty: 4
+    publication_ease: 3
+    total: 19

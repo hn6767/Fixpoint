@@ -1,0 +1,34 @@
+problem:
+  id: "STEINER-T-DESIGNS"
+  name: "Existence of t-designs for open small parameter sets"
+  source: "Handbook of Combinatorial Designs"
+  url: "https://en.wikipedia.org/wiki/Steiner_system"
+
+  current_bounds:
+    lower: "Keevash (2014) proved asymptotic existence"
+    upper: "many small cases still open"
+    gap: "existence unknown for specific parameter sets"
+
+  verifier:
+    description: "Check that every t-subset appears in exactly λ blocks"
+    complexity: "O(C(v,t) * b) where b is number of blocks"
+    estimated_time: "< 1 sec for v < 50"
+    implementation: "Python: enumerate all t-subsets, count occurrences in blocks"
+
+  generator_strategy:
+    description: "LLM generates block collections satisfying design axioms"
+    candidate_space: "Collections of k-subsets of {1,...,v}"
+    evaluation_signal: "Number of t-subsets not covered exactly λ times"
+
+  prior_ai_work: "Classical construction methods, some computer search. No LLM attack."
+  publication_venue: "Journal of Combinatorial Designs"
+  estimated_difficulty: "MEDIUM — Steiner triple systems fully solved, but higher t-designs have many open cases"
+  estimated_time_to_result: "2-6 weeks"
+
+  score:
+    verifier_quality: 5
+    gap_size: 2
+    num_targets: 3
+    novelty: 5
+    publication_ease: 4
+    total: 19

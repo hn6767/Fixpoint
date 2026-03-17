@@ -1,0 +1,39 @@
+problem:
+  id: "CAP-SETS"
+  name: "Largest cap sets in AG(n,3) for specific dimensions"
+  source: "FunSearch (DeepMind), Wikipedia Cap set"
+  url: "https://en.wikipedia.org/wiki/Cap_set"
+
+  current_bounds:
+    lower: "varies by dimension — FunSearch improved several"
+    upper: "2.756^n (Ellenberg-Gijswijt 2016)"
+    gap: "gap between constructive lower bounds and theoretical upper bounds"
+
+  verifier:
+    description: "Check that no 3 points in the set are collinear (form an arithmetic progression in GF(3)^n)"
+    complexity: "O(|S|^2 * n) — check all pairs for collinear third point"
+    estimated_time: "< 1 sec for dimensions ≤ 8"
+    implementation: "Python: for each pair (a,b), check if (a+b+b) mod 3 is in set"
+
+  generator_strategy:
+    description: "LLM generates construction programs (FunSearch-style) that output cap sets"
+    candidate_space: "Subsets of GF(3)^n with no 3 collinear points"
+    evaluation_signal: "Size of valid cap set — larger is better"
+
+  prior_ai_work: "FunSearch (DeepMind, 2024) — found new records. AlphaEvolve (2025) — may have extended."
+  publication_venue: "Nature (if significant), Combinatorica, JCTA"
+  estimated_difficulty: "MEDIUM — FunSearch proved paradigm works, but competitive space"
+  estimated_time_to_result: "2-6 weeks"
+
+  notes: |
+    Known cap set sizes: dim 1: 2, dim 2: 4, dim 3: 9, dim 4: 20, dim 5: 45, dim 6: 112
+    FunSearch improved constructive lower bounds for large dimensions.
+    Look for dimensions not yet attacked or where FunSearch bounds can be beaten.
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 3
+    novelty: 2
+    publication_ease: 4
+    total: 17

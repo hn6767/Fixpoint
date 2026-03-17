@@ -1,0 +1,34 @@
+problem:
+  id: "OEIS-A006126"
+  name: "Compute next term of OEIS A006126 (antichain covers)"
+  source: "OEIS"
+  url: "https://oeis.org/A006126"
+
+  current_bounds:
+    lower: "10 terms known (n=0 through n=9)"
+    upper: "a(10) unknown"
+    gap: "single unknown value"
+
+  verifier:
+    description: "Verify via formula: a(n) = Sum(-1)^(n-k) * C(n,k) * D(k) where D(k) is k-th Dedekind number"
+    complexity: "Requires Dedekind number D(10) — itself a recently computed value"
+    estimated_time: "If D(10) is known, verification is instant"
+    implementation: "Python: alternating sum with binomial coefficients and Dedekind numbers"
+
+  generator_strategy:
+    description: "Direct computation from Dedekind numbers using inverse binomial transform"
+    candidate_space: "Single integer value"
+    evaluation_signal: "Matches formula (binary)"
+
+  prior_ai_work: "D(9) was computed in 2023 using FPGA. D(10) may not yet be known."
+  publication_venue: "OEIS (direct contribution), Journal of Integer Sequences"
+  estimated_difficulty: "HIGH — depends on availability of D(10)"
+  estimated_time_to_result: "If D(10) known: instant. If not: intractable."
+
+  score:
+    verifier_quality: 5
+    gap_size: 3
+    num_targets: 1
+    novelty: 3
+    publication_ease: 2
+    total: 14
