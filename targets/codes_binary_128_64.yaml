@@ -1,0 +1,34 @@
+problem:
+  id: "CODES-GF2-[128,64]"
+  name: "Best minimum distance for [128,64] binary linear code"
+  source: "codetables.de"
+  url: "https://www.codetables.de/BKLC/BKLC.php?q=2&n=128&k=64"
+
+  current_bounds:
+    lower: 22
+    upper: 28
+    gap: 6
+
+  verifier:
+    description: "Compute minimum weight of linear code — extended BCH gives d=22"
+    complexity: "O(2^k) exact — very slow for k=64. Probabilistic needed."
+    estimated_time: "Probabilistic: < 60 sec. Exact: infeasible."
+    implementation: "Magma with probabilistic MinimumWeight()"
+
+  generator_strategy:
+    description: "LLM generates algebraic constructions — extended BCH improvements, AG codes, concatenated codes"
+    candidate_space: "Code construction parameters"
+    evaluation_signal: "Minimum distance (target: >=23)"
+
+  prior_ai_work: "None"
+  publication_venue: "IEEE Trans. Information Theory"
+  estimated_difficulty: "MEDIUM-HIGH — verification expensive, but large gap means even 1 improvement is valuable"
+  estimated_time_to_result: "4-8 weeks"
+
+  score:
+    verifier_quality: 3
+    gap_size: 2
+    num_targets: 5
+    novelty: 5
+    publication_ease: 5
+    total: 20

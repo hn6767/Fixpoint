@@ -20,7 +20,7 @@ problem:
     candidate_space: "Subsets of GF(3)^n with no 3 collinear points"
     evaluation_signal: "Size of valid cap set — larger is better"
 
-  prior_ai_work: "FunSearch (DeepMind, 2024) — found new records. AlphaEvolve (2025) — may have extended."
+  prior_ai_work: "FunSearch (DeepMind, 2024) — found new records. AlphaEvolve (2025) — attacked cap sets and related extremal problems. Heavily AI-attacked domain."
   publication_venue: "Nature (if significant), Combinatorica, JCTA"
   estimated_difficulty: "MEDIUM — FunSearch proved paradigm works, but competitive space"
   estimated_time_to_result: "2-6 weeks"
@@ -34,6 +34,6 @@ problem:
     verifier_quality: 5
     gap_size: 3
     num_targets: 3
-    novelty: 2
+    novelty: 1
     publication_ease: 4
-    total: 17
+    total: 16

@@ -1,34 +1,40 @@
 rank,id,name,source,gap,verifier_q,gap_score,num_targets,novelty,pub_ease,total,file
-1,"CODES-GF2-[50,25]","Best minimum distance for [50,25] binary linear code",codetables.de,2,5,4,5,5,5,24,codes_binary_50_25.yaml
-2,"CODES-GF2-[60,30]","Best minimum distance for [60,30] binary linear code",codetables.de,2,5,4,5,5,5,24,codes_binary_60_30.yaml
-3,CODES-GF2-BULK,Bulk binary linear code improvements across codetables.de,codetables.de,"1-5 across ~15,000-25,000 open entries",5,4,5,5,5,24,codes_binary_bulk.yaml
-4,CODES-GF3-BULK,Bulk ternary code improvements across codetables.de,codetables.de,1-5 across thousands of open entries for n ≤ 243,5,4,5,5,5,24,codes_gf3_bulk.yaml
-5,CODES-GF8-BULK,Bulk code improvements over GF(8) across codetables.de,codetables.de,1-5 across open entries,5,4,5,5,5,24,codes_gf8_bulk.yaml
-6,MINT-CODES,Optimal linear codes and orthogonal arrays from MinT database,MinT (mint.sbg.ac.at),open entries marked explicitly,5,4,5,5,5,24,mint_codes.yaml
-7,"CODES-GF4-[40,20]","Best minimum distance for [40,20] code over GF(4)",codetables.de,4,5,3,5,5,5,23,codes_gf4_40_20.yaml
-8,COVERING-DESIGNS,"Improved upper bounds for covering designs C(v,k,t)",La Jolla Covering Repository,"varies, often 1-5 blocks",5,4,4,5,4,22,covering_designs.yaml
-9,DIFFERENCE-SETS,Existence of difference sets for open parameter sets,"Handbook of Combinatorial Designs, La Jolla Difference Set Repository","existence unknown for specific (v,k,λ) triples",5,3,3,5,4,20,difference_sets.yaml
-10,HADAMARD-668,Construct Hadamard matrix of order 668,"Wikipedia, Epoch AI FrontierMath",existence unknown,5,2,2,5,5,19,hadamard_668.yaml
-11,MAXDET-01,"Hadamard maximal determinant problem for {0,1}-matrices",OEIS A003432,exact values unknown for n ≥ 22,5,3,3,5,3,19,maximal_determinant.yaml
-12,SORTING-NETWORKS,Optimal sorting network sizes for n=13 through n=20,Bert Dobbelaere's SorterHunter,unknown — lower bounds not tight for n >= 13,5,3,3,4,4,19,sorting_networks.yaml
-13,STEINER-T-DESIGNS,Existence of t-designs for open small parameter sets,Handbook of Combinatorial Designs,existence unknown for specific parameter sets,5,2,3,5,4,19,steiner_systems.yaml
-14,ZARANKIEWICZ,"Zarankiewicz problem z(n;s,t) for small parameters","OEIS A001197, extremal graph theory",varies — gap grows with n,5,3,4,4,3,19,zarankiewicz.yaml
-15,ANTI-RAMSEY,Anti-Ramsey numbers for specific small graphs,Surveys in Anti-Ramsey theory,"varies, often 1-3 for specific cases",4,3,3,5,3,18,anti_ramsey.yaml
-16,COSTAS-ARRAYS,Find Costas arrays for orders where existence is unknown,"Wikipedia, IEEE DataPort enumeration",existence unknown for order 32 and others > 29,5,2,3,4,4,18,costas_arrays.yaml
-17,CROSSING-Kn,Crossing number of complete graph K_n for n ≥ 13,OEIS A000241,"cr(K_13) conjectured 229 (Hill), exact value unknown",5,3,3,4,3,18,crossing_numbers_Kn.yaml
-18,GOLOMB-RULERS,Find shorter Golomb rulers for marks 29+,"distributed.net, OEIS A003022",optimality unproven for 29+ marks,5,3,3,4,3,18,golomb_rulers.yaml
-19,GRACEFUL-TREES,Extend graceful labeling verification to trees with 36+ vertices,Graceful Tree Verification Project,unknown for n ≥ 36,5,3,3,4,3,18,graceful_trees.yaml
-20,"RAMSEY-R(3,10)","Determine R(3,10) — either 40 or 41",Radziszowski Dynamic Survey DS1,1,5,5,1,2,5,18,ramsey_R3_10.yaml
-21,TURAN-HYPERGRAPH,Turán numbers for specific small hypergraphs,Turán problem surveys,"varies, often significant",5,2,4,4,3,18,turan_numbers.yaml
-22,BOOLEAN-BENT,Enumerate or construct bent functions for n=8 variables,"Wikipedia Bent function, cryptographic function tables",enumeration incomplete,5,2,3,4,3,17,boolean_functions.yaml
-23,CAP-SETS,"Largest cap sets in AG(n,3) for specific dimensions","FunSearch (DeepMind), Wikipedia Cap set",gap between constructive lower bounds and theoretical upper bounds,5,3,3,2,4,17,cap_sets.yaml
-24,CROSSING-NUMBERS,Crossing numbers and rectilinear crossing numbers of specific graphs,"House of Graphs, crossing number surveys",often 1-10,4,3,3,4,3,17,crossing_numbers.yaml
-25,MATMUL-TENSOR,Tensor decompositions for matrix multiplication over finite fields,"AlphaTensor (DeepMind), arxiv",1-5 multiplications for small sizes,5,3,3,2,4,17,matrix_multiplication.yaml
-26,OEIS-HARD-SEQUENCES,Extend OEIS sequences tagged 'more' and 'hard',OEIS,next unknown term for each,3,3,4,4,3,17,oeis_sequences_hard.yaml
-27,"RAMSEY-R(4,6)","Improve bounds on R(4,6)",Radziszowski Dynamic Survey DS1,5,5,3,1,3,5,17,ramsey_R4_6.yaml
-28,"RAMSEY-R(5,5)","Improve bounds on R(5,5)",Radziszowski Dynamic Survey DS1,3,5,4,1,2,5,17,ramsey_R5_5.yaml
-29,SCHUR-S6,Improve lower bound on Schur number S(6),"Wolfram MathWorld, OEIS A045652",1300,5,1,2,5,4,17,schur_numbers.yaml
-30,"VDW-W(2,7)","Improve bounds on Van der Waerden number W(2,7)",Wikipedia Van der Waerden numbers,large,5,1,3,5,3,17,van_der_waerden.yaml
-31,MOLS-10,Find 3 mutually orthogonal Latin squares of order 10,"Wikipedia MOLS, Handbook of Combinatorial Designs",6,5,1,1,3,5,15,mols_10.yaml
-32,OEIS-A006126,Compute next term of OEIS A006126 (antichain covers),OEIS,single unknown value,5,3,1,3,2,14,oeis_a006126.yaml
-33,"FOLKMAN-Fe(3,3;4)","Improve bounds on edge Folkman number Fe(3,3;4)","Radziszowski, Electronic Journal of Combinatorics",766,2,1,1,4,4,12,folkman_Fe334.yaml
+1,"CODES-GF2-[40,20]","Best minimum distance for [40,20] binary linear code",codetables.de,1,5,5,5,5,5,25,codes_binary_40_20.yaml
+2,"CODES-GF2-[50,25]","Best minimum distance for [50,25] binary linear code",codetables.de,2,5,4,5,5,5,24,codes_binary_50_25.yaml
+3,"CODES-GF2-[60,30]","Best minimum distance for [60,30] binary linear code",codetables.de,2,5,4,5,5,5,24,codes_binary_60_30.yaml
+4,"CODES-GF2-[70,35]","Best minimum distance for [70,35] binary linear code",codetables.de,2,5,4,5,5,5,24,codes_binary_70_35.yaml
+5,"CODES-GF2-[80,40]","Best minimum distance for [80,40] binary linear code",codetables.de,3,5,4,5,5,5,24,codes_binary_80_40.yaml
+6,CODES-GF2-BULK,Bulk binary linear code improvements across codetables.de,codetables.de,"1-5 across ~15,000-25,000 open entries",5,4,5,5,5,24,codes_binary_bulk.yaml
+7,"CODES-GF3-[30,15]","Best minimum distance for [30,15] ternary code",codetables.de,2,5,4,5,5,5,24,codes_gf3_30_15.yaml
+8,CODES-GF3-BULK,Bulk ternary code improvements across codetables.de,codetables.de,1-5 across thousands of open entries for n ≤ 243,5,4,5,5,5,24,codes_gf3_bulk.yaml
+9,CODES-GF8-BULK,Bulk code improvements over GF(8) across codetables.de,codetables.de,1-5 across open entries,5,4,5,5,5,24,codes_gf8_bulk.yaml
+10,MINT-CODES,Optimal linear codes and orthogonal arrays from MinT database,MinT (mint.sbg.ac.at),open entries marked explicitly,5,4,5,5,5,24,mint_codes.yaml
+11,"CODES-GF4-[40,20]","Best minimum distance for [40,20] code over GF(4)",codetables.de,4,5,3,5,5,5,23,codes_gf4_40_20.yaml
+12,"CODES-GF2-[100,50]","Best minimum distance for [100,50] binary linear code",codetables.de,5,4,3,5,5,5,22,codes_binary_100_50.yaml
+13,COVERING-DESIGNS,"Improved upper bounds for covering designs C(v,k,t)",La Jolla Covering Repository,"varies, often 1-5 blocks",5,4,4,5,4,22,covering_designs.yaml
+14,"CODES-GF2-[128,64]","Best minimum distance for [128,64] binary linear code",codetables.de,6,3,2,5,5,5,20,codes_binary_128_64.yaml
+15,DIFFERENCE-SETS,Existence of difference sets for open parameter sets,"Handbook of Combinatorial Designs, La Jolla Difference Set Repository","existence unknown for specific (v,k,λ) triples",5,3,3,5,4,20,difference_sets.yaml
+16,HADAMARD-668,Construct Hadamard matrix of order 668,"Wikipedia, Epoch AI FrontierMath",existence unknown,5,2,2,5,5,19,hadamard_668.yaml
+17,MAXDET-01,"Hadamard maximal determinant problem for {0,1}-matrices",OEIS A003432,exact values unknown for n ≥ 22,5,3,3,5,3,19,maximal_determinant.yaml
+18,SORTING-NETWORKS,Optimal sorting network sizes for n=13 through n=20,Bert Dobbelaere's SorterHunter,unknown — lower bounds not tight for n >= 13,5,3,3,4,4,19,sorting_networks.yaml
+19,STEINER-T-DESIGNS,Existence of t-designs for open small parameter sets,Handbook of Combinatorial Designs,existence unknown for specific parameter sets,5,2,3,5,4,19,steiner_systems.yaml
+20,ZARANKIEWICZ,"Zarankiewicz problem z(n;s,t) for small parameters","OEIS A001197, extremal graph theory",varies — gap grows with n,5,3,4,4,3,19,zarankiewicz.yaml
+21,ANTI-RAMSEY,Anti-Ramsey numbers for specific small graphs,Surveys in Anti-Ramsey theory,"varies, often 1-3 for specific cases",4,3,3,5,3,18,anti_ramsey.yaml
+22,COSTAS-ARRAYS,Find Costas arrays for orders where existence is unknown,"Wikipedia, IEEE DataPort enumeration",existence unknown for order 32 and others > 29,5,2,3,4,4,18,costas_arrays.yaml
+23,CROSSING-Kn,Crossing number of complete graph K_n for n ≥ 13,OEIS A000241,"cr(K_13) conjectured 229 (Hill), exact value unknown",5,3,3,4,3,18,crossing_numbers_Kn.yaml
+24,GOLOMB-RULERS,Find shorter Golomb rulers for marks 29+,"distributed.net, OEIS A003022",optimality unproven for 29+ marks,5,3,3,4,3,18,golomb_rulers.yaml
+25,GRACEFUL-TREES,Extend graceful labeling verification to trees with 36+ vertices,Graceful Tree Verification Project,unknown for n ≥ 36,5,3,3,4,3,18,graceful_trees.yaml
+26,"RAMSEY-R(3,10)","Determine R(3,10) — either 40 or 41",Radziszowski Dynamic Survey DS1,1,5,5,1,2,5,18,ramsey_R3_10.yaml
+27,BOOLEAN-BENT,Enumerate or construct bent functions for n=8 variables,"Wikipedia Bent function, cryptographic function tables",enumeration incomplete,5,2,3,4,3,17,boolean_functions.yaml
+28,CROSSING-NUMBERS,Crossing numbers and rectilinear crossing numbers of specific graphs,"House of Graphs, crossing number surveys",often 1-10,4,3,3,4,3,17,crossing_numbers.yaml
+29,OEIS-HARD-SEQUENCES,Extend OEIS sequences tagged 'more' and 'hard',OEIS,next unknown term for each,3,3,4,4,3,17,oeis_sequences_hard.yaml
+30,"RAMSEY-R(4,6)","Improve bounds on R(4,6)",Radziszowski Dynamic Survey DS1,5,5,3,1,3,5,17,ramsey_R4_6.yaml
+31,"RAMSEY-R(5,5)","Improve bounds on R(5,5)",Radziszowski Dynamic Survey DS1,3,5,4,1,2,5,17,ramsey_R5_5.yaml
+32,SCHUR-S6,Improve lower bound on Schur number S(6),"Wolfram MathWorld, OEIS A045652",1300,5,1,2,5,4,17,schur_numbers.yaml
+33,"VDW-W(2,7)","Improve bounds on Van der Waerden number W(2,7)",Wikipedia Van der Waerden numbers,large,5,1,3,5,3,17,van_der_waerden.yaml
+34,CAP-SETS,"Largest cap sets in AG(n,3) for specific dimensions","FunSearch (DeepMind), Wikipedia Cap set",gap between constructive lower bounds and theoretical upper bounds,5,3,3,1,4,16,cap_sets.yaml
+35,TURAN-HYPERGRAPH,Turán numbers for specific small hypergraphs,Turán problem surveys,"varies, often significant",5,2,4,2,3,16,turan_numbers.yaml
+36,MATMUL-TENSOR,Tensor decompositions for matrix multiplication over finite fields,"AlphaTensor (DeepMind), arxiv",1-5 multiplications for small sizes,5,3,3,1,3,15,matrix_multiplication.yaml
+37,MOLS-10,Find 3 mutually orthogonal Latin squares of order 10,"Wikipedia MOLS, Handbook of Combinatorial Designs",6,5,1,1,3,5,15,mols_10.yaml
+38,OEIS-A006126,Compute next term of OEIS A006126 (antichain covers),OEIS,single unknown value,5,3,1,3,2,14,oeis_a006126.yaml
+39,"FOLKMAN-Fe(3,3;4)","Improve bounds on edge Folkman number Fe(3,3;4)","Radziszowski, Electronic Journal of Combinatorics",766,2,1,1,4,4,12,folkman_Fe334.yaml

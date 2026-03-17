@@ -20,7 +20,7 @@ problem:
     candidate_space: "k-uniform hypergraphs on n vertices"
     evaluation_signal: "Number of edges (more = better) while being forbidden-subgraph-free"
 
-  prior_ai_work: "Flag algebras (computer-assisted). No LLM attack."
+  prior_ai_work: "Flag algebras (computer-assisted). AlphaEvolve (2025) attacked Turan-type extremal graph problems."
   publication_venue: "Combinatorica, JCTA"
   estimated_difficulty: "MEDIUM — many open instances"
   estimated_time_to_result: "2-6 weeks"
@@ -29,6 +29,6 @@ problem:
     verifier_quality: 5
     gap_size: 2
     num_targets: 4
-    novelty: 4
+    novelty: 2
     publication_ease: 3
-    total: 18
+    total: 16

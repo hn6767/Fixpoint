@@ -20,7 +20,7 @@ problem:
     candidate_space: "Triples of matrices defining rank-1 tensor terms"
     evaluation_signal: "Frobenius norm of difference between decomposition and target tensor (0 = valid)"
 
-  prior_ai_work: "AlphaTensor (DeepMind 2022) — improved 4x4 over GF(2). OpenTensor reproduced results."
+  prior_ai_work: "AlphaTensor (2022) improved 4x4 over GF(2). AlphaEvolve (2025) found 48-mult 4x4 complex algorithm. Heavily AI-attacked."
   publication_venue: "Nature, FOCS/STOC"
   estimated_difficulty: "MEDIUM-HIGH — AlphaTensor already attacked aggressively"
   estimated_time_to_result: "4-8 weeks"
@@ -35,6 +35,6 @@ problem:
     verifier_quality: 5
     gap_size: 3
     num_targets: 3
-    novelty: 2
-    publication_ease: 4
-    total: 17
+    novelty: 1
+    publication_ease: 3
+    total: 15
